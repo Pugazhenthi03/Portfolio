@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pugazhenthi K — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFBF9;
+    --card:#FFFFFF;
+    --text:#1C1C1C;
+    --text-dim:#6B6B6B;
+    --accent:#2F5D50;
+    --accent-2:#E7A94C;
+    --accent-soft:#EAF2EE;
+    --border:#E7E5E0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;}
+  a{color:inherit;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+ 
+  nav{position:sticky;top:0;background:rgba(251,251,249,0.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:20;}
+  .nav-inner{max-width:760px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .nav-name{font-family:'Sora',sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;gap:9px;}
+  .nav-name .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:inline-block;}
+  .nav-links{display:flex;gap:22px;font-size:14px;flex-wrap:wrap;}
+  .nav-links button{
+    background:none;border:none;font:inherit;cursor:pointer;padding:4px 2px;
+    text-decoration:none;color:var(--text-dim);transition:color .2s;position:relative;
+  }
+  .nav-links button::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);border-radius:2px;transform:scaleX(0);transition:transform .25s;}
+  .nav-links button:hover{color:var(--text);}
+  .nav-links button.active{color:var(--accent);font-weight:600;}
+  .nav-links button.active::after{transform:scaleX(1);}
+ 
+  header{
+    padding:84px 0 60px;border-bottom:1px solid var(--border);
+    position:relative;overflow:hidden;
+    background:radial-gradient(700px 300px at 85% -10%, var(--accent-soft), transparent 70%);
+  }
+  .avatar{
+    width:60px;height:60px;border-radius:16px;margin-bottom:24px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:22px;
+    box-shadow:0 10px 26px -10px rgba(47,93,80,0.45);
+  }
+  header p.eyebrow{color:var(--accent);font-size:13.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  header p.eyebrow::before{content:'';width:18px;height:1px;background:var(--accent);display:inline-block;}
+  header h1{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.16;margin-bottom:16px;letter-spacing:-.01em;}
+  header h1 .hl{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  header p.lede{color:var(--text-dim);font-size:16.5px;max-width:52ch;margin-bottom:28px;}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px;}
+  .btn{font-size:14px;font-weight:600;padding:12px 22px;border-radius:8px;text-decoration:none;display:inline-block;transition:transform .2s, box-shadow .2s, opacity .2s;cursor:pointer;border:none;font-family:inherit;}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px rgba(47,93,80,0.55);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 22px -8px rgba(47,93,80,0.6);}
+  .btn-secondary{border:1px solid var(--border);color:var(--text);background:#fff;}
+  .btn-secondary:hover{transform:translateY(-2px);border-color:var(--accent);}
+  .links-row{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;}
+  .links-row a{color:var(--text-dim);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;}
+  .links-row a:hover{color:var(--accent);border-color:var(--accent);}
+ 
+  section{padding:56px 0;border-bottom:1px solid var(--border);
+    opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+  section.in{opacity:1;transform:translateY(0);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-family:'Sora',sans-serif;font-weight:700;font-size:22px;margin-bottom:26px;display:flex;align-items:center;gap:10px;}
+  h2 .num{color:var(--accent-2);font-size:14px;font-weight:600;}
+ 
+  .skills-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  @media(max-width:600px){.skills-cols{grid-template-columns:1fr;}}
+  .skills-cols h3{font-size:13.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:9px;}
+  .tag{font-size:13.5px;background:var(--card);border:1px solid var(--border);padding:7px 14px;border-radius:20px;transition:transform .18s,border-color .18s,background .18s;}
+  .tag:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--accent-soft);}
+ 
+  .item{
+    margin-bottom:22px;padding:22px 24px;border:1px solid var(--border);border-radius:12px;
+    background:var(--card);border-left:3px solid var(--accent);
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .item:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(28,28,28,0.25);}
+  .item:last-child{margin-bottom:0;}
+  .item-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+  .item-title{font-family:'Sora',sans-serif;font-weight:600;font-size:16.5px;}
+  .item-date{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:20px;white-space:nowrap;font-weight:600;}
+  .item p{color:var(--text-dim);font-size:14.5px;margin-bottom:8px;}
+  .item ul{padding-left:18px;font-size:14.5px;color:var(--text);}
+  .item li{margin-bottom:4px;}
+ 
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  td{padding:14px 4px;border-bottom:1px solid var(--border);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr{transition:background .18s;}
+  tr:hover{background:var(--accent-soft);}
+  td.main{font-weight:600;}
+  td.sub{color:var(--text-dim);}
+  td.date{color:var(--text-dim);text-align:right;white-space:nowrap;font-size:13.5px;}
+ 
+  .achieve-box{
+    display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:12px;
+    background:linear-gradient(120deg,var(--accent-soft),transparent);border:1px solid var(--border);
+  }
+  .achieve-box .medal{font-size:26px;}
+ 
+  footer{padding:60px 0 64px;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14.5px;}
+  @media(max-width:600px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-grid > div{padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--card);transition:transform .18s,border-color .18s;}
+  .contact-grid > div:hover{transform:translateY(-2px);border-color:var(--accent);}
+  .contact-grid a{text-decoration:none;color:var(--accent);font-weight:600;}
+  .contact-grid a:hover{text-decoration:underline;}
+  .foot-note{margin-top:40px;color:var(--text-dim);font-size:13px;text-align:center;}
+ 
+  @media (prefers-reduced-motion: reduce){
+    section{opacity:1;transform:none;transition:none;}
+    .item:hover,.btn:hover,.tag:hover,.contact-grid>div:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+ 
+<nav>
+  <div class="nav-inner">
+    <div class="nav-name"><span class="dot"></span>Pugazhenthi K</div>
+    <div class="nav-links">
+      <button data-target="objective">Objective</button>
+      <button data-target="skills">Skills</button>
+      <button data-target="projects">Projects</button>
+      <button data-target="experience">Experience</button>
+      <button data-target="education">Education</button>
+      <button data-target="contact">Contact</button>
+    </div>
+  </div>
+</nav>
+ 
+<header class="wrap">
+  <div class="avatar">PK</div>
+  <p class="eyebrow">IT Undergraduate</p>
+  <h1>Hi, I'm Pugazhenthi </h1>
+  <p class="lede">B.Tech IT Student & Aspiring Software Engineer dedicated to writing clean code, building efficient applications, and mastering modern full-stack tools. Eager to bring strong problem-solving skills and adaptative learning to a forward-thinking engineering team.</p>
+  <div class="btn-row">
+    <button class="btn btn-primary" data-target="projects">View projects</button>
+    <a class="btn btn-secondary" href="https://drive.google.com/file/d/1C2lStwpvAJK5km2_NjhV2KRUacqUhCZ6/view?usp=drivesdk" download="Pugazhenthi_K_Resume.pdf">Download resume⭳</a>
+    <button class="btn btn-secondary" data-target="contact">Get in touch</button>
+  </div>
+  <div class="links-row">
+    <a href="https://github.com/Pugazhenthi03" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://linkedin.com/in/k-pugazhenthi" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://leetcode.com/u/K_Pugazhenthi-" target="_blank" rel="noopener">LeetCode ↗</a>
+  </div>
+</header>
+ 
+<section id="objective" class="wrap">
+  <h2><span class="num">01</span>Objective</h2>
+  <p style="color:var(--text-dim);font-size:15.5px;max-width:62ch;">To obtain a Software Engineer position in a reputed organization where I can utilize my technical skills — and keep growing professionally while continuously enhancing my knowledge and expertise.</p>
+</section>
+ 
+<section id="skills" class="wrap">
+  <h2><span class="num">02</span>Skills</h2>
+  <div class="skills-cols">
+    <div>
+      <h3>Technical</h3>
+      <div class="tag-row">
+        <span class="tag">C</span><span class="tag">Java</span><span class="tag">Python</span>
+        <span class="tag">Flutter</span><span class="tag">React.js</span>
+        <span class="tag">MySQL</span><span class="tag">GitHub</span>
+      </div>
+    </div>
+    <div>
+      <h3>Soft skills</h3>
+      <div class="tag-row">
+        <span class="tag">Adaptability</span><span class="tag">Problem-solving</span><span class="tag">Leadership</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="projects" class="wrap">
+  <h2><span class="num">03</span>Projects</h2>
+ 
+  <div class="item">
+    <div class="item-head">
+      <span class="item-title">Medical Management System</span>
+      <span class="item-date">Mar 2025</span>
+    </div>
+    <p>A relational database for managing patients, doctors, and billing records.</p>
+    <ul>
+      <li>Designed a normalized schema with primary/foreign keys for data integrity.</li>
+      <li>Wrote advanced SQL queries for efficient data retrieval.</li>
+    </ul>
+  </div>
+ 
+  <div class="item">
+    <div class="item-head">
+      <span class="item-title">Agri Aid</span>
+      <span class="item-date">Oct – Nov 2025</span>
+    </div>
+    <p>A crop yield prediction system built with machine learning.</p>
+    <ul>
+      <li>Used a Random Forest algorithm to analyze crop data and improve prediction accuracy.</li>
+    </ul>
+  </div>
+</section>
+ 
+<section id="experience" class="wrap">
+  <h2><span class="num">04</span>Experience</h2>
+  <div class="item">
+    <div class="item-head">
+      <span class="item-title">Web Development Intern — Neha Solution, Pollachi</span>
+      <span class="item-date">Jun 2025</span>
+    </div>
+    <ul>
+      <li>Developed web pages using HTML, CSS, and JavaScript.</li>
+      <li>Collaborated with the team to design and implement front-end features.</li>
+    </ul>
+  </div>
+</section>
+ 
+<section id="education" class="wrap">
+  <h2><span class="num">05</span>Education</h2>
+  <table>
+    <tr>
+      <td class="main">B.Tech, Information Technology<br><span class="sub">Dr. Mahalingam College of Engineering &amp; Technology, Pollachi · CGPA 8.45</span></td>
+      <td class="date">May 2027</td>
+    </tr>
+    <tr>
+      <td class="main">HSC<br><span class="sub">Maharishi Higher Secondary School, Chengam · 89.6%</span></td>
+      <td class="date">Mar 2023</td>
+    </tr>
+    <tr>
+      <td class="main">SSLC<br><span class="sub">Maharishi Higher Secondary School, Chengam</span></td>
+      <td class="date">Mar 2021</td>
+    </tr>
+  </table>
+</section>
+ 
+<section id="certifications" class="wrap">
+  <h2><span class="num">06</span>Certifications</h2>
+  <table>
+    <tr><td class="main">Environmental Impact Assessment<br><span class="sub">NPTEL</span></td><td class="date">Jan – Apr 2025</td></tr>
+    <tr><td class="main">Semiconductor Devices<br><span class="sub">NPTEL</span></td><td class="date">Jul – Oct 2024</td></tr>
+    <tr><td class="main">Automation Testing using Python<br><span class="sub">Simplilearn</span></td><td class="date">30 Oct 2025</td></tr>
+  </table>
+</section>
+ 
+<section id="achievements" class="wrap">
+  <h2><span class="num">07</span>Achievements</h2>
+  <div class="achieve-box">
+    <span class="medal">🏆</span>
+    <div>
+      <strong style="font-family:'Sora',sans-serif;">1st Prize Shield — Tech Treasure Hunt</strong><br>
+      <span style="color:var(--text-dim);font-size:14px;">Dr. Mahalingam College of Engineering and Technology</span>
+    </div>
+  </div>
+</section>
+ 
+<footer id="contact" class="wrap">
+  <h2><span class="num">08</span>Contact</h2>
+  <div class="contact-grid">
+    <div>Resume: <a href="https://drive.google.com/file/d/1C2lStwpvAJK5km2_NjhV2KRUacqUhCZ6/view?usp=drivesdk" download="Pugazhenthi_K_Resume.pdf">Download PDF ⭳</a></div>
+    <div>Email: <a href="mailto:pugazhfamepride@gmail.com">pugazhfamepride@gmail.com</a></div>
+    <div>Phone: <a href="tel:+919361050743">+91 93610 50743</a></div>
+    <div>LinkedIn: <a href="https://linkedin.com/in/k-pugazhenthi" target="_blank" rel="noopener">k-pugazhenthi</a></div>
+    <div>GitHub: <a href="https://github.com/Pugazhenthi03" target="_blank" rel="noopener">Pugazhenthi03</a></div>
+    <div>LeetCode: <a href="https://leetcode.com/u/K_Pugazhenthi-" target="_blank" rel="noopener">K_Pugazhenthi-</a></div>
+  </div>
+  <p class="foot-note">Pugazhenthi K · 2026</p>
+</footer>
+ 
+<script>
+  // In-page navigation: scroll to section, never navigates away from the page
+  const navButtons = document.querySelectorAll('[data-target]');
+  navButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const target = document.getElementById(btn.dataset.target);
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+ 
+  // Highlight the nav link for the section currently in view
+  const navLinkButtons = document.querySelectorAll('.nav-links button');
+  const sections = ['objective','skills','projects','experience','education','contact']
+    .map(id=>document.getElementById(id)).filter(Boolean);
+ 
+  const navObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinkButtons.forEach(b=>b.classList.remove('active'));
+        const match = document.querySelector(`.nav-links button[data-target="${entry.target.id}"]`);
+        if(match) match.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+  sections.forEach(s=>navObserver.observe(s));
+ 
+  // Reveal sections as they scroll into view
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+  }, {threshold:0.08});
+  document.querySelectorAll('section').forEach(s=>revealObserver.observe(s));
+</script>
+ 
+</body>
+</html>
+ 
+
